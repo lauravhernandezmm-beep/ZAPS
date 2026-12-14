@@ -1,9 +1,96 @@
-ZAPS DEMO - ACCESO INVITADO DIRECTO
+ZAPS · WEB (GitHub Pages)
 
+CÓMO PUBLICARLA
 1. Extrae este ZIP.
-2. Sube TODOS los archivos, NO el ZIP, a la raiz del repositorio ZAPS.
+2. Sube TODO el contenido de la carpeta (no el ZIP) a la raíz del repositorio ZAPS,
+   incluidas las carpetas "assets" y "vendor". index.html y catalogo.json deben quedar
+   juntos en la raíz.
 3. Abre https://lauravhernandezmm-beep.github.io/ZAPS/ y recarga con Ctrl+Shift+R.
-4. Pulsa Entrar como invitado: accede al Dashboard SIN correo ni contrasena.
-5. Los datos del invitado se almacenan de forma local en ese navegador si lo permite.
 
-IMPORTANTE: este proyecto NO requiere Supabase ni envia emails. El registro es una demostracion local.
+ARCHIVOS
+- index.html ............ estructura de la página
+- styles.css ............ estilos (diseño mobile first, modo claro y oscuro)
+- script.js ............. funcionamiento de la app
+- config.js ............. DATOS DE SUPABASE (para activar las cuentas reales)
+- vendor/supabase.js .... librería oficial de Supabase (no la toques)
+- catalogo.json ......... CATÁLOGO DE ZAPATILLAS que usa la web (edita aquí los modelos)
+- catalogo.csv .......... la misma información para abrir en Excel (la web NO lo lee)
+- manifest.webmanifest .. nombre e icono al guardar la web en el móvil
+- supabase/ ............. el SQL de la base de datos (no hace falta subirla, no pasa nada si la subes)
+- herramientas/ ......... scripts para descargar las fotos (no hace falta subirla)
+- assets/ ............... logo, iconos e imágenes propias
+
+════════════════════════════════════════════════════════════════════════
+CUENTAS REALES (SUPABASE): registro, inicio de sesión desde cualquier
+dispositivo, perfil con foto, buscador de amigos y perfiles públicos
+════════════════════════════════════════════════════════════════════════
+Mientras config.js esté vacío, la web funciona en MODO LOCAL: las cuentas y colecciones
+se guardan solo en el navegador y la pestaña "Amigos" avisa de que no está activa.
+
+Para activarlas (una sola vez):
+
+1. CREAR EL PROYECTO
+   supabase.com → Start your project → New project. Nombre: ZAPS. Región: una de Europa.
+   Guarda la contraseña de la base de datos (no hace falta en la web; no se la des a nadie).
+
+2. CREAR LA BASE DE DATOS
+   En el proyecto: SQL Editor → New query → pega TODO el archivo
+   supabase/zaps-base-de-datos.sql → Run. Debe decir "Success. No rows returned".
+   Crea las tablas, las reglas de seguridad y la carpeta de fotos de perfil.
+   Se puede volver a ejecutar sin problema si algún día lo actualizamos.
+
+3. DIRECCIÓN DE LA WEB
+   Authentication → URL Configuration:
+     - Site URL:      https://lauravhernandezmm-beep.github.io/ZAPS/
+     - Redirect URLs: añade  https://lauravhernandezmm-beep.github.io/ZAPS/**
+   Así los enlaces de los correos (confirmar cuenta, nueva contraseña) vuelven a tu web.
+
+4. CONFIRMACIÓN POR CORREO (importante)
+   El servicio de correo gratuito de Supabase solo envía 2 correos por hora y solo a los
+   miembros de tu equipo de Supabase. Para que cualquiera pueda registrarse:
+   Authentication → Sign In / Providers → Email → desactiva "Confirm email" → Save.
+   (Si más adelante conectas un servicio de correo propio —SMTP, p. ej. Brevo o Resend—
+   puedes volver a activarlo. La web ya está preparada para los dos casos.)
+   Nota: sin servicio de correo propio, "¿Has olvidado tu contraseña?" solo llegará a los
+   correos de tu equipo de Supabase.
+
+5. PEGAR LOS DATOS EN config.js
+   Supabase → botón "Connect" (o Settings → API Keys). Copia:
+     - Project URL      → supabaseUrl  (https://xxxx.supabase.co)
+     - Publishable key  → supabaseKey  (empieza por sb_publishable_)
+   Son públicos por diseño. NUNCA pongas la "secret key" ni la "service_role key".
+
+6. SUBIR config.js A GITHUB y recargar la web. ¡Listo!
+
+QUÉ VEN LOS DEMÁS DE TU PERFIL
+Tu foto, nombre, @usuario, descripción y qué zapatillas tienes (con talla y estado) y
+cuáles buscas (con la talla). NUNCA tu correo, el precio pagado, la fecha de compra
+ni tus notas personales: la base de datos no se los da a nadie más que a ti.
+
+ENTRAR COMO INVITADO
+Sigue disponible para probar sin cuenta (los datos se guardan solo en ese navegador).
+Si después creas una cuenta en ese mismo navegador, la web ofrece pasar esas zapatillas
+a la cuenta.
+
+════════════════════════════════════════════════════════════════════════
+
+AÑADIR O CAMBIAR ZAPATILLAS
+Edita catalogo.json. Cada zapatilla necesita: id (único, p. ej. ZAPS021), brand, model,
+year, colorway, category, rarity ("Muy alta", "Alta" o "Media"), limited (true/false),
+description, imageUrl, imageLocal y sku. Si cambias el catálogo, actualiza también catalogo.csv
+si quieres mantener la copia para Excel. No cambies el id de una zapatilla que ya exista:
+las colecciones guardadas lo usan.
+
+IMÁGENES
+Las fotos de las zapatillas ya vienen en assets/sneakers/. Para una zapatilla nueva, añade
+su foto ahí (ZAPS021.webp...) y en catalogo.json "imageLocal": "assets/sneakers/ZAPS021.webp"
+y su "imageUrl" (la foto original, por si falla la copia).
+Los scripts de la carpeta "herramientas" descargan de una vez las fotos que falten:
+  - Windows: descargar-imagenes-WINDOWS.bat
+  - Mac: descargar-imagenes-mac.command (la primera vez: clic derecho → Abrir → Abrir)
+
+PROBARLA EN TU ORDENADOR
+Si abres index.html con doble clic, el navegador bloquea la lectura de catalogo.json
+y verás un aviso. Pruébala en GitHub Pages o con un servidor local:
+  - Abre una terminal en la carpeta y ejecuta:  python -m http.server
+  - Entra en http://localhost:8000

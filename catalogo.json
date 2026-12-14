@@ -10,6 +10,7 @@
     "limited": true,
     "description": "Dunk SB vinculada al artista Bernard Buffet; edición conocida por sus paneles artísticos multicolor.",
     "imageUrl": "https://dorawastore.pl/userdata/public/gfx/8029/Nike-Dunk-Low-SB-Paris.jpg",
+    "imageLocal": "assets/sneakers/ZAPS001.webp",
     "sku": "308270-111"
   },
   {
@@ -23,6 +24,7 @@
     "limited": true,
     "description": "Modelo que combina elementos de numerosas Nike SB Dunk anteriores en un diseño asimétrico.",
     "imageUrl": "https://dropinblog.net/34240971/files/featured/Nike-SB-Dunk-Low-What-The-Dunk-318403-141-2007-Release-Date-3.png",
+    "imageLocal": "assets/sneakers/ZAPS002.webp",
     "sku": "318403-141"
   },
   {
@@ -36,6 +38,7 @@
     "limited": true,
     "description": "Colaboración con Jeff Staple reconocida por su bordado de paloma y vínculo con Nueva York.",
     "imageUrl": "https://triosquad.com/cdn/shop/files/NikeSBDunkLowStapleNYCPigeon.png?v=1782213802&width=1254",
+    "imageLocal": "assets/sneakers/ZAPS003.webp",
     "sku": "304292-011"
   },
   {
@@ -49,6 +52,7 @@
     "limited": true,
     "description": "Modelo de la colaboración Nike y Kanye West, conocido por su acabado completamente rojo.",
     "imageUrl": "https://i.ebayimg.com/images/g/qdsAAOSwRuBl8l7k/s-l1200.jpg",
+    "imageLocal": "assets/sneakers/ZAPS004.webp",
     "sku": "508214-660"
   },
   {
@@ -62,6 +66,7 @@
     "limited": true,
     "description": "Colaboración de Sean Wotherspoon que mezcla rasgos de Air Max 1 y Air Max 97 con pana multicolor.",
     "imageUrl": "https://images.soleretriever.com/sb/products/nike_air_max_1_97_sean_wotherspoon_AJ4219-400-1753201846690.webp?fit=contain&quality=90&width=1600",
+    "imageLocal": "assets/sneakers/ZAPS005.webp",
     "sku": "AJ4219-400"
   },
   {
@@ -75,6 +80,7 @@
     "limited": false,
     "description": "Versión retro del colorway Chicago clásico de Air Jordan 1. Se usa aquí la edición de 2015.",
     "imageUrl": "https://dropoutmilano.com/cdn/shop/files/jordan-1-retro-chicago-2015-dropout-1.jpg?v=1751222292",
+    "imageLocal": "assets/sneakers/ZAPS006.webp",
     "sku": "555088-101"
   },
   {
@@ -88,6 +94,7 @@
     "limited": true,
     "description": "Colaboración con Travis Scott identificable por el Swoosh invertido y tonos marrones.",
     "imageUrl": "https://dawntown.co.in/cdn/shop/files/travismocha.jpg?v=1770394851&width=1499",
+    "imageLocal": "assets/sneakers/ZAPS007.webp",
     "sku": "CD4487-100"
   },
   {
@@ -101,6 +108,7 @@
     "limited": true,
     "description": "Colaboración Off-White de Virgil Abloh sobre la silueta Jordan 4, con acabados en tonos crema.",
     "imageUrl": "https://i.ebayimg.com/images/g/9r0AAeSwWg9o0HHI/s-l1200.jpg",
+    "imageLocal": "assets/sneakers/ZAPS008.webp",
     "sku": "CV9388-100"
   },
   {
@@ -114,19 +122,21 @@
     "limited": false,
     "description": "Yeezy Boost 350 V2 con tejido Primeknit a rayas blancas y negras y detalle rojo.",
     "imageUrl": "https://vipsneakers.ae/cdn/shop/products/adidas-yeezy-boost-350-v2-zebra-1.webp?v=1676794096",
+    "imageLocal": "assets/sneakers/ZAPS009.webp",
     "sku": "CP9654"
   },
   {
     "id": "ZAPS010",
     "brand": "Adidas",
-    "model": "Samba OG Wales Bonner",
-    "year": 2020,
-    "colorway": "Edición por concretar",
+    "model": "Samba Wales Bonner Silver Metallic",
+    "year": 2023,
+    "colorway": "Silver Metallic / Cream White / Grey One",
     "category": "Lifestyle",
     "rarity": "Alta",
     "limited": true,
-    "description": "Colaboración Wales Bonner x Adidas Samba; es necesario elegir el colorway exacto antes de fijar el año y SKU.",
+    "description": "Colaboración Wales Bonner x Adidas sobre la Samba, con empeine plateado metalizado, 3 bandas de aspecto tejido a ganchillo y suela de goma oscura.",
     "imageUrl": "https://images.stockx.com/images/adidas-Samba-Wales-Bonner-Silver-Product.jpg?auto=compress&bg=FFFFFF&dpr=2&fit=fill&fm=webp&h=500&q=90&trim=color&updated_at=1738193358&w=700",
+    "imageLocal": "assets/sneakers/ZAPS010.webp",
     "sku": "IG8181"
   },
   {
@@ -140,6 +150,7 @@
     "limited": true,
     "description": "Colaboración de Bad Bunny sobre Forum Low con una construcción de correas y tonos café.",
     "imageUrl": "https://images.squarespace-cdn.com/content/v1/5e448f9107f0455f95d191fe/1615985252306-6MSGXLTQBNMCJKLUUL9Q/Bad-Bunny-adidas-Forum-Buckle-Lo-GW0264-9.jpg",
+    "imageLocal": "assets/sneakers/ZAPS011.webp",
     "sku": "GW0264"
   },
   {
@@ -153,58 +164,63 @@
     "limited": false,
     "description": "Versión Protection Pack de la 2002R, con paneles de ante de cortes irregulares.",
     "imageUrl": "https://cdn.sanity.io/images/c1chvb1i/production/1296b0259d0e14fa8a93181726b2b4469439d7ee-3098x2072.jpg/new-balance-2002-protection-pack-shot.jpg?w=2880",
+    "imageLocal": "assets/sneakers/ZAPS012.webp",
     "sku": "M2002RDA"
   },
   {
     "id": "ZAPS013",
     "brand": "New Balance",
-    "model": "990v3 JJJJound",
+    "model": "990v3 JJJJound Olive",
     "year": 2022,
-    "colorway": "Edición por concretar",
+    "colorway": "Olive / Black",
     "category": "Running / Lifestyle",
     "rarity": "Alta",
     "limited": true,
-    "description": "Colaboración JJJJound sobre 990v3; debe elegirse una combinación de colores concreta.",
+    "description": "Colaboración JJJJound sobre la 990v3 Made in USA, con malla y ante en verde oliva, logo N negro y talón reflectante.",
     "imageUrl": "https://statics.whentocop.fr/drops/1286/picture_360/909D81_JJJJound-x-New-Balance-990V3_OLIVE_M990JD3_img0-2000x2000.webp",
-    "sku": "M990JJ3"
+    "imageLocal": "assets/sneakers/ZAPS013.webp",
+    "sku": "M990JD3"
   },
   {
     "id": "ZAPS014",
     "brand": "New Balance",
-    "model": "9060",
-    "year": 2022,
-    "colorway": "Edición por concretar",
+    "model": "9060 Sea Salt Concrete",
+    "year": 2023,
+    "colorway": "Sea Salt / Concrete / Silver Metallic",
     "category": "Lifestyle",
     "rarity": "Media",
     "limited": false,
-    "description": "Silueta New Balance 9060 con volumen marcado e inspiración en diseños de running clásicos.",
+    "description": "Silueta New Balance 9060, inspirada en la serie 99X, en tonos neutros crema y gris con detalles plateados.",
     "imageUrl": "https://static.luck-d.com/product/3775/main_carousel/NEW_BALANCE_9060_SEA_SALT_WHITE_U9060ECA_38767.jpg",
+    "imageLocal": "assets/sneakers/ZAPS014.webp",
     "sku": "U9060ECA"
   },
   {
     "id": "ZAPS015",
     "brand": "ASICS",
-    "model": "GEL-KAYANO 14",
-    "year": 2008,
-    "colorway": "Edición por concretar",
+    "model": "GEL-KAYANO 14 White Pure Gold",
+    "year": 2021,
+    "colorway": "White / Pure Gold",
     "category": "Running / Lifestyle",
     "rarity": "Media",
     "limited": false,
-    "description": "Modelo técnico de running de estética retro que combina materiales de malla con refuerzos sintéticos.",
+    "description": "Reedición del modelo de running de 2008, en malla blanca con detalles dorados y GEL visible en la mediasuela.",
     "imageUrl": "https://imagedelivery.net/2DfovxNet9Syc-4xYpcsGg/a43017c1-1218-4e44-b1fc-a446f10a7300/public",
+    "imageLocal": "assets/sneakers/ZAPS015.webp",
     "sku": "1201A019-102"
   },
   {
     "id": "ZAPS016",
     "brand": "ASICS",
-    "model": "GEL-NYC",
-    "year": 2022,
-    "colorway": "Edición por concretar",
+    "model": "GEL-NYC Cream Oyster Grey",
+    "year": 2023,
+    "colorway": "Cream / Oyster Grey",
     "category": "Running / Lifestyle",
     "rarity": "Media",
     "limited": false,
-    "description": "Silueta que mezcla referencias del catálogo de running de ASICS con una construcción contemporánea.",
+    "description": "Silueta que mezcla referencias del catálogo de running de ASICS, con malla crema y refuerzos de ante en varios grises.",
     "imageUrl": "https://item-shopping.c.yimg.jp/i/n/snkrs-aclo_as-1201a789103_4_d_20240130141606",
+    "imageLocal": "assets/sneakers/ZAPS016.webp",
     "sku": "1201A789-103"
   },
   {
@@ -218,45 +234,49 @@
     "limited": true,
     "description": "Colaboración de Ronnie Fieg para Kith, con puntera salmón y una base azul marino.",
     "imageUrl": "https://images.stockx.com/images/Asics-Gel-Lyte-III-Ronnie-Fieg-Salmon-Toes-2011.jpg?auto=compress&bg=FFFFFF&dpr=2&fit=fill&fm=webp&h=500&q=90&trim=color&updated_at=1606318883&w=700",
+    "imageLocal": "assets/sneakers/ZAPS017.webp",
     "sku": "H02AK-5001"
   },
   {
     "id": "ZAPS018",
     "brand": "Salomon",
-    "model": "XT-6",
+    "model": "XT-6 Vanilla Ice Almond Milk",
     "year": 2013,
-    "colorway": "Edición por concretar",
+    "colorway": "Vanilla Ice / Almond Milk",
     "category": "Trail / Lifestyle",
     "rarity": "Media",
     "limited": false,
-    "description": "Zapatilla de origen trail que se ha popularizado también en el ámbito urbano y de moda.",
+    "description": "Zapatilla de origen trail (silueta lanzada en 2013) que se ha popularizado en el ámbito urbano y de moda. El año indica el lanzamiento de la silueta.",
     "imageUrl": "https://sidekicks.co.uk/cdn/shop/files/1369377_00_png.png?v=1739309783",
+    "imageLocal": "assets/sneakers/ZAPS018.webp",
     "sku": "L47445300"
   },
   {
     "id": "ZAPS019",
     "brand": "Maison Margiela",
-    "model": "Replica",
-    "year": 2012,
-    "colorway": "Edición por concretar",
+    "model": "Replica White Grey",
+    "year": 2019,
+    "colorway": "White / Grey / Gum",
     "category": "Fashion / Lifestyle",
     "rarity": "Media",
     "limited": false,
-    "description": "Zapatilla de inspiración retro de la línea Replica de Maison Margiela; falta elegir la versión exacta.",
+    "description": "Zapatilla de inspiración retro (basada en la zapatilla de entrenamiento del ejército alemán) de la línea Replica de Maison Margiela, en piel blanca con paneles de ante gris y suela de goma natural.",
     "imageUrl": "https://unlawfulpersona.com/cdn/shop/files/3A2776AB-31CE-4C87-9C0F-4DB5017CF64B.jpg?v=1760753752&width=1445",
-    "sku": "S57WS0236P1895101"
+    "imageLocal": "assets/sneakers/ZAPS019.webp",
+    "sku": "S57WS0236-P1895-101"
   },
   {
     "id": "ZAPS020",
     "brand": "Balenciaga",
-    "model": "3XL",
-    "year": 2023,
-    "colorway": "Edición por concretar",
+    "model": "3XL Worn-Out Dark Grey",
+    "year": 2024,
+    "colorway": "Dark Grey",
     "category": "Fashion / Lifestyle",
     "rarity": "Media",
     "limited": false,
-    "description": "Silueta de moda de gran volumen, con suela exagerada y estética de running reinterpretada.",
+    "description": "Silueta de moda de gran volumen, con suela exagerada, acabado desgastado y estética de running reinterpretada.",
     "imageUrl": "https://five-steps.ru/image/cache/catalog/Balenciaga/balenciaga-stapler-sneaker/balenciaga-3xl-sneaker-worn-out-new-grey/Balenciaga%203XL%20Sneaker%20%27Worn-Out%20-%20Grey%27-10-860x860.jpg",
+    "imageLocal": "assets/sneakers/ZAPS020.webp",
     "sku": "759693-W3XLI-1819"
   }
 ]
