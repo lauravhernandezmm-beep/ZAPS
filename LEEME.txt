@@ -9,10 +9,12 @@ CÓMO PUBLICARLA
 
 ARCHIVOS
 - index.html ............ estructura de la página
+- 404.html .............. página de error para direcciones que no existen (GitHub Pages la usa sola)
 - styles.css ............ estilos (diseño mobile first, modo claro y oscuro)
 - script.js ............. funcionamiento de la app
 - config.js ............. DATOS DE SUPABASE (para activar las cuentas reales)
 - vendor/supabase.js .... librería oficial de Supabase (no la toques)
+- vendor/qrcode.js ...... librería para el código QR de "Compartir perfil" (licencia MIT, no la toques)
 - catalogo.json ......... CATÁLOGO DE ZAPATILLAS que usa la web (edita aquí los modelos)
 - catalogo.csv .......... la misma información para abrir en Excel (la web NO lo lee)
 - manifest.webmanifest .. nombre e icono al guardar la web en el móvil
@@ -62,10 +64,67 @@ Para activarlas (una sola vez):
 
 6. SUBIR config.js A GITHUB y recargar la web. ¡Listo!
 
+SI YA TENÍAS LA BASE DE DATOS CREADA (ACTUALIZACIÓN DE DICIEMBRE)
+Para propuestas, revisión, novedades, avisos y "tu amigo la tiene" hace falta añadir unas
+tablas: Supabase → SQL Editor → New query → pega TODO supabase/actualizacion-diciembre.sql
+→ Run. Solo añade cosas: no borra ni cambia perfiles, zapatillas, carpetas ni amistades.
+
 QUÉ VEN LOS DEMÁS DE TU PERFIL
-Tu foto, nombre, @usuario, descripción y qué zapatillas tienes (con talla y estado) y
-cuáles buscas (con la talla). NUNCA tu correo, el precio pagado, la fecha de compra
-ni tus notas personales: la base de datos no se los da a nadie más que a ti.
+- Cualquiera: tu foto, nombre, @usuario, descripción, número de amigos, tus carpetas
+  y qué zapatillas tienes (con talla y estado) y cuáles buscas (con la talla).
+- Tus amigos (solicitud aceptada): además, tus notas personales.
+- Nadie más que tú: tu correo, el precio pagado y la fecha de compra.
+Lo controla la propia base de datos, no solo la web.
+
+COLECCIONES (DENTRO DE "MI COLECCIÓN")
+Agrupa tus zapatillas en colecciones con el nombre que quieras (Sport, Jordan, Para el día
+a día…), con el color del título que elijas y una portada: un símbolo (zapatilla, sport,
+runner, entrenamiento, colección, exclusiva, joya, hype), una de sus zapatillas o una foto
+tuya (se recorta en cuadrado, como la foto de perfil). Puedes crearlas desde "Mi colección"
+o al guardar una zapatilla ("＋ Nueva colección…"). Al borrar una colección sus zapatillas
+no se borran: quedan "sin colección". En tu perfil público aparecen con su portada.
+
+"ME GUSTA" EN COLECCIONES
+Puedes dar ♥ a las colecciones de tus amigos (en su perfil o dentro de la colección).
+A quien la creó le llega un aviso, y tú las tienes guardadas en "Mi colección" →
+"Colecciones que te han gustado", desde donde entras a ver sus zapatillas.
+Dentro de tus propias colecciones ves a quién le han gustado.
+
+NOVEDADES DE TUS AMIGOS
+En el Dashboard aparecen las últimas zapatillas que tus amigos han añadido a su colección
+o wishlist (solo el modelo: nunca el precio ni la fecha de compra).
+
+TUS AMIGOS Y CADA ZAPATILLA
+En la ficha de una zapatilla ves qué amigos la tienen (con su talla) o la quieren, y en tu
+Wishlist aparece "La tiene @amigo" cuando alguno ya la tiene.
+
+AVISOS
+La campana (arriba en el móvil, "Avisos" en el menú del ordenador) te avisa cuando:
+alguien te envía o acepta una solicitud de amistad, aprueban o rechazan tu propuesta, o un
+amigo guarda una zapatilla que tú también tienes o quieres. Los crea la propia base de datos.
+
+ORDENAR, FILTRAR Y RESUMEN
+En "Mi colección" y "Wishlist" puedes ordenar (fecha, marca, rareza, año y, en la colección,
+precio pagado) y filtrar por marca y rareza. "Mi colección" muestra además un resumen:
+cuántas tienes de cada rareza y cuánto llevas invertido por marca (solo lo ves tú).
+
+PROPONER UNA ZAPATILLA Y REVISARLAS
+- Cualquiera con cuenta puede proponer un modelo que falte (Explorar → "Proponer zapatilla",
+  o desde su perfil). Puede añadir una foto y voltearla para que la punta mire a la derecha.
+  Máximo 10 propuestas pendientes por persona.
+- Quien revisa (ahora @ruben) ve "Revisar" en el menú (en el móvil: Perfil → "Revisar
+  propuestas"). Ahí corrige los datos, pone la rareza y la descripción y la APRUEBA:
+  aparece al momento en el catálogo de todos, sin tocar catalogo.json.
+  Si la rechaza, puede dejar una nota que verá quien la propuso.
+- Para añadir a otra persona como revisora: Supabase → SQL Editor →
+    insert into public.admins (user_id) select id from public.profiles where username = 'su_usuario';
+
+COMPARTIR PERFIL
+"Compartir mi perfil" muestra un código QR (se puede descargar) y el enlace para copiarlo.
+
+PÁGINA 404
+Si alguien entra en una dirección que no existe (dentro de la app o de la web), ve una página
+"404" con botones para volver al inicio o a Explorar.
 
 ENTRAR COMO INVITADO
 Sigue disponible para probar sin cuenta (los datos se guardan solo en ese navegador).
@@ -82,7 +141,12 @@ si quieres mantener la copia para Excel. No cambies el id de una zapatilla que y
 las colecciones guardadas lo usan.
 
 IMÁGENES
-Las fotos de las zapatillas ya vienen en assets/sneakers/. Para una zapatilla nueva, añade
+Las fotos de las 20 primeras zapatillas ya vienen en assets/sneakers/.
+Las 50 nuevas (ZAPS021–ZAPS070) usan fotos de StockX y GOAT: la web las muestra
+directamente si no tienes copia propia, pero es mejor tenerla.
+- "descargar-fotos-que-faltan" (Windows / Mac) baja a la carpeta "fotos-que-faltan" las
+  fotos que aún no están en assets/sneakers (y varias opciones de algunas), para revisarlas
+  y prepararlas con el mismo formato que las demás. Para una zapatilla nueva, añade
 su foto ahí (ZAPS021.webp...) y en catalogo.json "imageLocal": "assets/sneakers/ZAPS021.webp"
 y su "imageUrl" (la foto original, por si falla la copia).
 Los scripts de la carpeta "herramientas" descargan de una vez las fotos que falten:

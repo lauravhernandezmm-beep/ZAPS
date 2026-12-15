@@ -29,14 +29,20 @@ foreach ($s in $catalog) {
   $out = Join-Path $root ($s.imageLocal -replace '/', '\')
   if ((Test-Path $out) -and (Test-IsImage $out)) { $skipped++; continue }
   Write-Host ("Descargando {0}  {1} {2}..." -f $s.id, $s.brand, $s.model)
-  try {
-    Invoke-WebRequest -Uri $s.imageUrl -OutFile $out -UserAgent $ua -UseBasicParsing -TimeoutSec 40
-    if (-not (Test-IsImage $out)) { throw 'la web no ha devuelto una imagen' }
-    $ok++
-  } catch {
+  # Si es una foto de StockX, se prueba también el otro formato de nombre (con y sin "-Product").
+  $urls = @($s.imageUrl)
+  if ($s.imageUrl -match '-Product\.jpg') { $urls += ($s.imageUrl -replace '-Product\.jpg', '.jpg') }
+  elseif ($s.imageUrl -match 'images\.stockx\.com/images/[^?]+\.jpg') { $urls += ($s.imageUrl -replace '\.jpg', '-Product.jpg') }
+  $done = $false
+  foreach ($u in $urls) {
+    try {
+      Invoke-WebRequest -Uri $u -OutFile $out -UserAgent $ua -UseBasicParsing -TimeoutSec 40
+      if (Test-IsImage $out) { $done = $true; break }
+    } catch { }
     Remove-Item $out -ErrorAction SilentlyContinue
-    $failed += ("{0}  {1} {2}`n      {3}" -f $s.id, $s.brand, $s.model, $s.imageUrl)
   }
+  if ($done) { $ok++ }
+  else { $failed += ("{0}  {1} {2}`n      {3}" -f $s.id, $s.brand, $s.model, $s.imageUrl) }
 }
 
 Write-Host ''

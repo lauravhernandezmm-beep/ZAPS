@@ -30,10 +30,22 @@ while IFS=$'\t' read -r id url local; do
   [ -n "$url" ] && [ -n "$local" ] || continue
   if is_image "$local"; then skipped=$((skipped+1)); continue; fi
   echo "Descargando $id..."
-  if curl -fsSL --max-time 40 -A "$UA" -H 'Accept: image/webp,image/png,image/jpeg,image/*;q=0.8,*/*;q=0.5' -o "$local" "$url" && is_image "$local"; then
+  # Si es una foto de StockX, se prueba también el otro formato de nombre (con y sin "-Product").
+  alt=""
+  case "$url" in
+    *-Product.jpg*) alt="${url/-Product.jpg/.jpg}" ;;
+    *images.stockx.com/images/*.jpg*) alt="${url/.jpg/-Product.jpg}" ;;
+  esac
+  done_ok=0
+  for u in "$url" $alt; do
+    if curl -fsSL --max-time 40 -A "$UA" -H 'Accept: image/webp,image/png,image/jpeg,image/*;q=0.8,*/*;q=0.5' -o "$local" "$u" && is_image "$local"; then
+      done_ok=1; break
+    fi
+    rm -f "$local"
+  done
+  if [ "$done_ok" = 1 ]; then
     ok=$((ok+1))
   else
-    rm -f "$local"
     nfail=$((nfail+1))
     failed="$failed\n  - $id → guárdala como $local\n      $url"
   fi

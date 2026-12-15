@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Página no encontrada · ZAPS</title>
+  <script>
+    /* GitHub Pages muestra esta página para cualquier dirección que no existe, a cualquier profundidad.
+       Se calcula la carpeta de la web (p. ej. /ZAPS/) para que estilos, logo y enlaces funcionen siempre. */
+    (function () {
+      var parts = location.pathname.split('/');
+      var base = /\.github\.io$/.test(location.hostname) && parts[1] ? '/' + parts[1] + '/' : '/';
+      document.write('<base href="' + base + '">');
+      var t = null;
+      try { t = localStorage.getItem('zaps.theme'); } catch (e) {}
+      if (t !== 'dark' && t !== 'light') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-zaps-theme', t);
+    })();
+  </script>
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="styles.css?v=19">
+  <style>
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); }
+    .nf-top { padding: 18px 22px; }
+    .nf-top img { height: 58px; width: auto; display: block; }
+    main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 0 16px 40px; }
+    .not-found .button { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+  </style>
+</head>
+<body>
+  <header class="nf-top"><a href="./" aria-label="ZAPS, ir al inicio"><img src="assets/zaps-logo.png" alt="ZAPS"></a></header>
+  <main>
+    <section class="not-found" aria-labelledby="nfTitle">
+      <svg class="art art-notfound" viewBox="0 0 168 100" aria-hidden="true" focusable="false"><path class="art-fill" d="M24 76c0-17 3-31 10-40h15c4 9 14 15 28 17l29 6c18 3 32 8 37 16v5H24z"/><path class="art-line" d="M60 45l6 10M70 48l5 9M80 51l4 8M34 37c0 11 3 23 11 31"/><path class="art-sole" d="M19 80h128a4 4 0 0 1 4 4v1a7 7 0 0 1-7 7H26a7 7 0 0 1-7-7v-5z"/><path class="art-bubble" d="M112 6h40a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8h-24l-10 9v-9h-6a8 8 0 0 1-8-8V14a8 8 0 0 1 8-8z"/><text class="art-q" x="132" y="33" text-anchor="middle">?</text></svg>
+      <p class="nf-code" aria-hidden="true">404</p>
+      <h1 id="nfTitle">Esta página no existe</h1>
+      <p>Puede que la dirección esté mal escrita o que la página ya no esté. Vuelve a ZAPS y sigue explorando zapatillas.</p>
+      <div class="empty-actions">
+        <a class="button" href="./#dashboard">Ir al inicio</a>
+        <a class="button secondary" href="./#explore">Explorar zapatillas</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
